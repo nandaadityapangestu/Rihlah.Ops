@@ -885,6 +885,9 @@ th{font-size:.72rem}
 }
 /* ===== Banner hero: tanpa garis tepi; lapisan gelap translusen tetap ada ===== */
 .dh{border:0!important;box-shadow:none!important}
+/* ===== Kartu Break-Even Point: rata penuh kiri-kanan container ===== */
+.bep-stats{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.bep-stats>.stat{flex:1 1 170px;min-width:0;box-sizing:border-box}
 </style>
 
 <div class="app" id="app">
@@ -2242,7 +2245,7 @@ function bepHTML(dep){
     '<td><div class="cell"><b class="num">'+idrS(m.o)+'</b><div class="tr"><i style="width:'+w(m.o)+'%;background:var(--hot-text)"></i></div></div></td>'+
     '<td><div class="cell"><b class="num" style="color:'+(ng?'var(--crit)':'var(--ok)')+'">'+(ng?'-':'')+idrS(Math.abs(m.net))+'</b><div class="dv"><i style="'+(ng?'right':'left')+':50%;width:'+hw+'%;background:'+(ng?'var(--crit)':'var(--ok)')+';border-radius:'+(ng?'4px 0 0 4px':'0 4px 4px 0')+'"></i></div></div></td></tr>';}).join('');
   return '<section class="panel"><div class="sec-h"><h2>Break-Even Point (BEP)</h2>'+status+'</div>'+
-    '<div class="stats"><div class="stat"><span class="eyebrow">BEP (jamaah)</span><b class="num">'+(b.bepN?b.bepN+' jamaah':'-')+'</b></div>'+
+    '<div class="stats bep-stats"><div class="stat"><span class="eyebrow">BEP (jamaah)</span><b class="num">'+(b.bepN?b.bepN+' jamaah':'-')+'</b></div>'+
     '<div class="stat"><span class="eyebrow">BEP (rupiah)</span><b class="num">'+(b.bepRp?idrS(b.bepRp):'-')+'</b></div>'+
     '<div class="stat"><span class="eyebrow">Margin per jamaah</span><b class="num">'+idrS(b.margin)+'</b></div>'+
     '<div class="stat"><span class="eyebrow">Laba saat ini</span><b class="num" style="color:'+(b.profitNow<0?'var(--crit)':'var(--ok)')+'">'+(b.profitNow<0?'-':'')+idrS(Math.abs(b.profitNow))+'</b></div>'+
