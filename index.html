@@ -865,6 +865,24 @@ th{font-size:.72rem}
 .seg button:hover,.seg button[aria-pressed="true"]:hover,.iconbtn:hover,.navbtn:hover{box-shadow:var(--sh-hover)}
 /* popover */
 #ddm{box-shadow:var(--sh-pop)}
+/* ===== Flat: tanpa efek 3D (bayangan & kilau) pada tombol, field, dan frame ===== */
+:root,:root[data-theme="dark"]{--sheen:none;--sh-frame:none;--sh-el:none;--sh-hover:none;--sh-pop:none;--glass-shadow:none;--glass-shadow-sm:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sheen:none;--sh-frame:none;--sh-el:none;--sh-hover:none;--sh-pop:none;--glass-shadow:none;--glass-shadow-sm:none}}
+.side,.pipe,.tpanel,.panel,.stat,.icard,.search,.pillsel,.iconbtn,.sheet,.modal,.dh-box,.dh-ic,.toast,.side .nav,.stage,.scheme,.sec,.fchip,.btn,.kchip,.toggle,.fld input,.fld select,.licin,.modal textarea,.tw,.thead,.chip2,.org,.agrid-h,.ai,.themeswitch,.themeswitch i,.seg button,.navbtn,.nav a,#ddm,
+.btn:not(:disabled):hover,.btn.primary:not(:disabled):hover,.btn.danger:not(:disabled):hover,.btn.ghost:not(:disabled):hover,.toggle:hover,.kchip:not(:disabled):hover,.seg button:hover,.iconbtn:hover,.navbtn:hover,.stat:hover,.icard:hover,.dep:hover,.scheme:hover,.stage:hover,.stage[aria-pressed="true"],.nav a[aria-current="page"]{box-shadow:none!important;background-image:none!important}
+.dh{box-shadow:none!important}
+#ddm{border:1px solid var(--glass-edge)}
+
+/* ===== Animasi mode hero: masuk halus, ease-out 300 ms ===== */
+@media (prefers-reduced-motion:no-preference){
+  :root{--ease:ease-out}
+  .btn,.kchip,.toggle,.fchip,.chip2,.seg button,.iconbtn,.navbtn,.fclear,.nav a,.search,.pillsel,.dep,.icard,.scheme,.stat,.stage,.panel,.tpanel,.trow,.agrow,.kitrow,.org,.fld input,.fld select,.licin,.modal textarea,#ddm .ddo,.themeswitch,.themeswitch i,.themeswitch .ic,.nav a svg,.navbtn svg,.bar>i,.tbar i,.agbar i,.stack i,.dep-banner img,.dep-banner svg{
+    transition-property:background-color,color,border-color,transform,opacity,width;transition-duration:.3s;transition-timing-function:ease-out}
+  #view.enter>*,#view.enter .trow,#view.enter .agrow,#view.enter .kitrow,.side.intro .nav>*,#view.enter .bar>i,#view.enter .tbar i,#view.enter .agbar i.f,#view.enter .stack i,
+  .scrim:not([hidden]),.scrim:not([hidden]) .sheet,.scrim:not([hidden]) .modal,.toast:not([hidden]),#ddm{animation-duration:.3s;animation-timing-function:ease-out}
+  .dh,.dh-box{animation:rise .3s ease-out backwards}
+  .dh-box:nth-child(1){animation-delay:.05s}.dh-box:nth-child(2){animation-delay:.1s}.dh-box:nth-child(3){animation-delay:.15s}.dh-box:nth-child(4){animation-delay:.2s}
+}
 </style>
 
 <div class="app" id="app">
