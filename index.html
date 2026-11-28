@@ -902,6 +902,13 @@ th{font-size:.72rem}
 .dh-clock .dh-clk-d{font-size:.74rem;color:rgba(255,255,255,.82)}
 @media (max-width:760px){.dh-clock{top:18px;right:18px}.dh-clock small{font-size:.58rem}.dh-clock b{font-size:1.05rem}.dh-clock .dh-clk-d{display:none}
   .dh-txt{padding-top:50px}}
+/* ===== Kolom pencarian & filter di dashboard: teks tampil utuh ===== */
+.search input{text-overflow:clip}
+@media (max-width:600px){
+  .tools .pillsel{flex:1 1 100%;min-width:100%}
+  .tools .btn.big{flex:1 1 100%}
+  .pillsel select{text-overflow:clip!important}
+}
 </style>
 
 <div class="app" id="app">
