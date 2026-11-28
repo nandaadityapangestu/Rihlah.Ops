@@ -894,6 +894,15 @@ th{font-size:.72rem}
   .bep-stats>.stat{grid-column:span 2}.bep-stats>.stat:nth-child(n+4){grid-column:span 3}}
 @media (max-width:560px){.bep-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bep-stats>.stat,.bep-stats>.stat:nth-child(n+4){grid-column:span 1}.bep-stats>.stat:last-child{grid-column:1/-1}}
+/* ===== Jam Makkah di sudut kanan atas banner hero ===== */
+.dh-clock{position:absolute;top:16px;right:18px;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:8px 14px;border-radius:16px;color:#fff;text-align:right;
+  background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.28)}
+.dh-clock small{font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.dh-clock b{font-size:1.45rem;font-weight:500;letter-spacing:.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.dh-clock .dh-clk-d{font-size:.74rem;color:rgba(255,255,255,.82)}
+@media (max-width:760px){.dh-clock{top:12px;right:12px;padding:6px 10px;border-radius:14px}.dh-clock small{font-size:.58rem}.dh-clock b{font-size:1.05rem}.dh-clock .dh-clk-d{display:none}
+  .dh-txt{padding-top:50px}}
+@media (prefers-reduced-transparency:reduce){.dh-clock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,22,24,.82)}}
 </style>
 
 <div class="app" id="app">
@@ -1311,12 +1320,21 @@ function listHTML(){
 function sel(id,flt,label,opts,val){
   return '<label class="fchip'+(String(val)!=='all'?' on':'')+'" for="'+id+'"><span class="fl">'+label+'</span> <select id="'+id+'" data-flt="'+flt+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(val)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>'+CHEVD+'</label>';
 }
+/* jam real-time Makkah (Asia/Riyadh, UTC+3) untuk banner hero */
+var MK_T=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+var MK_D=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'short',year:'numeric'});
+function makkahClockHTML(){var n=new Date();
+  return '<div class="dh-clock"><small>Waktu Makkah · UTC+3</small><b class="num dh-clk-t">'+MK_T.format(n)+'</b><span class="dh-clk-d">'+MK_D.format(n)+'</span></div>';}
+function tickMakkah(){var n=new Date(),t=MK_T.format(n),d=MK_D.format(n);
+  Array.prototype.forEach.call(document.querySelectorAll('.dh-clk-t'),function(e){if(e.textContent!==t)e.textContent=t;});
+  Array.prototype.forEach.call(document.querySelectorAll('.dh-clk-d'),function(e){if(e.textContent!==d)e.textContent=d;});}
+setInterval(tickMakkah,1000);
 function heroHTML(sc){
   var t={n:sc.length,siap:0,kritis:0,tagihan:0,terbayar:0};
   sc.forEach(function(p){var d=depOf(p)||{price:0};if(stat(p)==='lengkap')t.siap++;if(stat(p)==='kritis')t.kritis++;t.tagihan+=d.price;t.terbayar+=Math.min(paidOf(p),d.price);});
   var pr=t.tagihan>0?Math.round(t.terbayar/t.tagihan*100):0;
   function box(ic,l,v,n){return '<div class="dh-box"><div class="dh-hd"><i class="dh-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg></i><small>'+l+'</small></div><b class="num">'+v+'</b><span>'+n+'</span></div>';}
-  return '<section class="dh" aria-label="Ringkasan"><div class="dh-txt"><h2>Kesiapan Jamaah</h2><p>Pantau dokumen, visa, dan pelunasan semua keberangkatan dari satu tempat.</p></div>'+
+  return '<section class="dh" aria-label="Ringkasan">'+makkahClockHTML()+'<div class="dh-txt"><h2>Kesiapan Jamaah</h2><p>Pantau dokumen, visa, dan pelunasan semua keberangkatan dari satu tempat.</p></div>'+
     '<div class="dh-grid">'+
       box('users','Total jamaah',t.n,S.deps.length+' paket keberangkatan')+
       box('check','Siap berangkat',t.siap+' <small class="dh-of">/ '+t.n+'</small>','dokumen lengkap')+
