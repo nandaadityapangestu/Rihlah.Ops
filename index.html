@@ -883,6 +883,12 @@ th{font-size:.72rem}
   .dh,.dh-box{animation:rise .3s ease-out backwards}
   .dh-box:nth-child(1){animation-delay:.05s}.dh-box:nth-child(2){animation-delay:.1s}.dh-box:nth-child(3){animation-delay:.15s}.dh-box:nth-child(4){animation-delay:.2s}
 }
+/* ===== Banner hero: foto penuh sampai tepi, tanpa garis tepi dan tanpa lapisan translusen ===== */
+.dh{border:0!important;box-shadow:none!important;background-color:transparent}
+.dh::before,.dh::after{content:none!important;display:none!important;background:none!important}
+.dh-txt h2{text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.5)}
+.dh-txt p{text-shadow:0 1px 3px rgba(0,0,0,.6),0 1px 12px rgba(0,0,0,.5)}
+@media (max-width:760px){.dh::before{content:none!important;background:none!important}}
 </style>
 
 <div class="app" id="app">
