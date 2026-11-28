@@ -741,7 +741,7 @@ th{background:var(--glass-soft)}
 /* Banner hero: foto Ka'bah lebar, teks putih, kotak kaca gelap 25% dengan blur */
 .dh{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:260px;padding:24px 26px;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;
   border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.18);
-  background:#15171a url("assets/hero-banner.jpg") center 38%/cover no-repeat}
+  background:#15171a url("assets/hero-banner.jpg") center 22%/cover no-repeat}
 /* lapisan gelap tipis: menjaga teks putih tetap terbaca di atas bagian foto yang terang */
 .dh::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
@@ -777,13 +777,8 @@ th{background:var(--glass-soft)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--o1:transparent;--o2:transparent;--o3:transparent;--o4:transparent}}
 :root[data-theme="dark"]{--o1:transparent;--o2:transparent;--o3:transparent;--o4:transparent}
 body{font-size:14px;line-height:1.5}
-/* latar: abu-abu #D1D1D1 + foto Ka'bah (multiply, opacity 30%) */
+/* latar: abu-abu #D1D1D1 polos */
 body::before{inset:0;will-change:auto;animation:none;background:var(--bg)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url("assets/bg-kabah.jpg") center 40%/cover no-repeat;mix-blend-mode:multiply;opacity:.3}
-/* mode gelap: multiply pada latar gelap tidak terlihat, pakai screen tipis */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{mix-blend-mode:screen;opacity:.12}}
-:root[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:.12}
 /* glassmorphism: drawer dan modal sedikit lebih pekat agar form tetap terbaca */
 .sheet,.modal{background:var(--glass-strong)}
 .app{gap:24px;padding-block:24px}
