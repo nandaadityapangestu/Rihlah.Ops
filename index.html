@@ -885,9 +885,15 @@ th{font-size:.72rem}
 }
 /* ===== Banner hero: tanpa garis tepi; lapisan gelap translusen tetap ada ===== */
 .dh{border:0!important;box-shadow:none!important}
-/* ===== Kartu Break-Even Point: rata penuh kiri-kanan container ===== */
-.bep-stats{display:flex;flex-wrap:wrap;gap:12px;width:100%}
-.bep-stats>.stat{flex:1 1 170px;min-width:0;box-sizing:border-box}
+/* ===== Kartu Break-Even Point: rata penuh kiri-kanan container, sidebar terbuka maupun tertutup ===== */
+.bep-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:100%}
+.bep-stats>.stat{min-width:0;box-sizing:border-box}
+@media (max-width:1380px){.app:not(.collapsed) .bep-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .app:not(.collapsed) .bep-stats>.stat{grid-column:span 2}.app:not(.collapsed) .bep-stats>.stat:nth-child(n+4){grid-column:span 3}}
+@media (max-width:1180px){.bep-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bep-stats>.stat{grid-column:span 2}.bep-stats>.stat:nth-child(n+4){grid-column:span 3}}
+@media (max-width:560px){.bep-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bep-stats>.stat,.bep-stats>.stat:nth-child(n+4){grid-column:span 1}.bep-stats>.stat:last-child{grid-column:1/-1}}
 </style>
 
 <div class="app" id="app">
