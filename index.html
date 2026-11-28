@@ -865,6 +865,31 @@ th{font-size:.72rem}
 .seg button:hover,.seg button[aria-pressed="true"]:hover,.iconbtn:hover,.navbtn:hover{box-shadow:var(--sh-hover)}
 /* popover */
 #ddm{box-shadow:var(--sh-pop)}
+/* ===== Tanpa glassmorphism: permukaan solid, tanpa blur ===== */
+:root,:root[data-theme="dark"]{--blur:none;--sheen:none;--glass:var(--surface);--glass-strong:var(--surface);--glass-soft:var(--card);--glass-edge:var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blur:none;--sheen:none;--glass:var(--surface);--glass-strong:var(--surface);--glass-soft:var(--card);--glass-edge:var(--line)}}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.side,.pipe,.tpanel,.panel,.stat,.icard,.search,.pillsel,.iconbtn,.sheet,.modal,#ddm{background-image:none!important}
+.stage,.scheme,.sec,.fchip,.btn,.kchip,.toggle,.fld input,.fld select,.licin,.modal textarea,.tw,.thead,.chip2,.org,.agrid-h,.side .nav{background-image:none}
+.dh-box{background:rgba(12,14,16,.62)}
+.scrim,.navscrim{background:rgba(15,17,16,.42)}
+@supports not (backdrop-filter:blur(1px)){:root{--glass:var(--surface);--glass-strong:var(--surface);--glass-soft:var(--card)}}
+
+/* ===== Animasi interaktif: ease-out, 100 ms ===== */
+@media (prefers-reduced-motion:no-preference){
+  :root{--ease:ease-out}
+  .btn,.kchip,.toggle,.fchip,.chip2,.seg button,.iconbtn,.navbtn,.fclear,.nav a,.search,.pillsel,.dep,.icard,.scheme,.stat,.stage,.panel,.tpanel,.trow,.agrow,.kitrow,.org,.fld input,.fld select,.licin,.modal textarea,#ddm .ddo,.themeswitch,.themeswitch i,.themeswitch .ic,.nav a svg,.navbtn svg,.bar>i,.tbar i,.agbar i,.stack i{
+    transition-property:background-color,color,border-color,box-shadow,transform,opacity,width;transition-duration:.1s;transition-timing-function:ease-out}
+  .stat:hover,.icard:hover,.dep:hover,.scheme:hover,.stage:hover,.org:hover{transform:translateY(-2px)}
+  .btn:not(:disabled):hover,.kchip:not(:disabled):hover,.toggle:hover,.iconbtn:hover,.fchip:hover,.chip2:hover,.seg button:hover{transform:translateY(-1px)}
+  .btn:not(:disabled):active,.kchip:not(:disabled):active,.toggle:active,.iconbtn:active,.navbtn:active,.fchip:active,.seg button:active,.nav a:active,.stage:active,.ddo:active{transform:scale(.97);box-shadow:var(--sh-el)}
+  .nav a:hover svg,.navbtn:hover svg{transform:scale(1.1)}
+  .fld input:focus,.fld select:focus,.licin:focus,.modal textarea:focus,.search:focus-within{transform:translateY(-1px)}
+  #view.enter>*,#view.enter .trow,#view.enter .agrow,#view.enter .kitrow,.side.intro .nav>*{animation-duration:.1s;animation-timing-function:ease-out}
+  #view.enter .bar>i,#view.enter .tbar i,#view.enter .agbar i.f,#view.enter .stack i{animation-duration:.1s;animation-timing-function:ease-out}
+  .scrim:not([hidden]),.scrim:not([hidden]) .sheet,.scrim:not([hidden]) .modal,.toast:not([hidden]),#ddm{animation-duration:.1s;animation-timing-function:ease-out}
+  .dep-banner img,.dep-banner svg{transition-duration:.1s}
+}
 </style>
 
 <div class="app" id="app">
