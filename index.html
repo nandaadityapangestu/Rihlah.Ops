@@ -1011,6 +1011,11 @@ th{font-size:.72rem}
 .cfm-b.del{background:#ef4444;color:#fff}
 .cfm-b.del:hover{background:#dc2626}
 .cfm-b:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* ===== Ikon pada kartu ringkasan Pembayaran ===== */
+.stat.has-ic{display:flex;align-items:center;gap:14px}
+.stat.has-ic .st-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.st-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--lime-fg)}
+.st-ic .ic{width:22px;height:22px}
 </style>
 
 <div class="app" id="app">
@@ -1531,15 +1536,14 @@ function depChips(key){
     return '<button class="btn" data-act="pick" data-key="'+key+'" data-id="'+d.id+'" aria-pressed="'+(sel===d.id)+'">'+esc(d.name)+'</button>';
   }).join('')+'</div>';
 }
+function payStat(ic,l,v){return '<div class="stat has-ic"><i class="st-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg></i><div class="st-tx"><span class="eyebrow">'+l+'</span><b class="num">'+v+'</b></div></div>';}
 function vPembayaran(){
   var dep=S.deps.filter(function(d){return d.id===S.ui.payDep;})[0]||S.deps[0];
   S.ui.payDep=dep.id;
   var s=depStats(dep),pct=s.tagihan?Math.round(s.terbayar/s.tagihan*100):0;
   var list=S.pils.filter(function(p){return p.depId===dep.id;}).sort(function(a,b){return (dep.price-paidOf(b))-(dep.price-paidOf(a));});
   return depChips('payDep')+
-    '<div class="stats"><div class="stat"><span class="eyebrow">Total tagihan</span><b class="num">'+idr(s.tagihan)+'</b></div>'+
-    '<div class="stat"><span class="eyebrow">Terbayar</span><b class="num">'+idr(s.terbayar)+'</b></div>'+
-    '<div class="stat"><span class="eyebrow">Sisa</span><b class="num">'+idr(s.tagihan-s.terbayar)+'</b></div></div>'+
+    '<div class="stats">'+payStat('coin','Total tagihan',idr(s.tagihan))+payStat('check','Terbayar',idr(s.terbayar))+payStat('wallet','Sisa',idr(s.tagihan-s.terbayar))+'</div>'+
     '<div class="panel"><div class="crow" style="margin-bottom:8px"><strong>Pelunasan keberangkatan</strong><span class="num muted">'+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
     '<section class="panel"><div class="sec-h"><h2>Per jamaah</h2><span class="muted" style="font-size:.86rem">Harga '+idr(dep.price)+' per jamaah, urut dari sisa terbesar</span></div>'+
     (list.length?'<ul class="list">'+list.map(function(p){
