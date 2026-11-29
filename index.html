@@ -2320,8 +2320,8 @@ function vKamar(){
   }).join('');
   var inl='style="padding:7px 10px;border:1px solid var(--glass-edge,var(--line));border-radius:10px;background:var(--glass-soft,var(--surface));color:var(--fg)"';
   return depChips('roomDep')+
-    '<div class="stats">'+payStat('users','Jamaah di paket',list.length)+
-    payStat('person','Laki-laki / perempuan',nL+' / '+nP,'',nU?'<small class="muted" style="color:var(--hot-text)">'+nU+' belum diisi</small>':'')+
+    '<div class="stats">'+payStat('person','Jamaah di paket',list.length)+
+    payStat('users','Laki-laki / perempuan',nL+' / '+nP,'',nU?'<small class="muted" style="color:var(--hot-text)">'+nU+' belum diisi</small>':'')+
     payStat('bed','Kamar dibutuhkan',rooms)+
     payStat('alert','Belum pilih kamar',none,none?'color:var(--hot-text)':'')+'</div>'+
     '<div class="icards rmcards">'+cards+'</div>'+
