@@ -993,6 +993,24 @@ th{font-size:.72rem}
 .dcard-add:hover .dca-ic{transform:scale(1.12)}
 .dcard-add:focus-visible{outline:2px solid var(--ink);border-radius:12px}
 @media (max-width:700px){.dca-ic .ic{width:34px;height:34px}}
+/* ===== Pop up konfirmasi hapus paket ===== */
+#dscrim{display:flex;align-items:center;justify-content:center}
+#dscrim[hidden]{display:none}
+#dscrim .modal{margin:0;align-self:center}
+.cfm{width:min(420px,calc(100% - 32px));padding:28px 28px 24px;border-radius:32px;align-items:center;text-align:center;gap:6px;background:var(--surface)}
+.cfm-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(239,68,68,.12);margin-bottom:6px}
+.cfm-ic i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(239,68,68,.2);color:#ef4444}
+.cfm-ic .ic{width:22px;height:22px}
+.cfm h2{font-size:1.3rem;font-weight:600;margin:0}
+.cfm p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.cfm p b{color:var(--fg)}
+.cfm-btns{display:flex;gap:12px;width:100%;margin-top:18px}
+.cfm-b{flex:1;min-height:48px;border:0;border-radius:999px;font:inherit;font-weight:600;font-size:.98rem;cursor:pointer;transition:background-color .3s ease-out,color .3s ease-out}
+.cfm-b.cancel{background:var(--card-2);color:var(--fg)}
+.cfm-b.cancel:hover{background:var(--line)}
+.cfm-b.del{background:#ef4444;color:#fff}
+.cfm-b.del:hover{background:#dc2626}
+.cfm-b:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 
 <div class="app" id="app">
@@ -1082,6 +1100,14 @@ var SUPABASE_KEY = 'eyJ...';</pre></li>
     <p class="muted" style="font-size:.86rem">Browser menolak menyalin otomatis. Teks sudah terpilih, salin dengan menekan lama atau Ctrl+C.</p>
     <textarea id="ctext" readonly></textarea>
     <div class="btn-row"><button class="btn primary" data-act="cclose">Selesai</button></div>
+  </div>
+</div>
+<div class="scrim" id="dscrim" hidden>
+  <div class="modal cfm" role="alertdialog" aria-modal="true" aria-labelledby="dtitle2" aria-describedby="dmsg">
+    <span class="cfm-ic" aria-hidden="true"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.1"/></svg></i></span>
+    <h2 id="dtitle2">Hapus paket?</h2>
+    <p id="dmsg"></p>
+    <div class="cfm-btns"><button class="cfm-b cancel" data-act="dclose" id="dcancel">Batal</button><button class="cfm-b del" data-act="dconfirm" id="dok">Hapus</button></div>
   </div>
 </div>
 <input type="file" id="bn-file" accept="image/*" hidden>
@@ -2448,6 +2474,7 @@ document.addEventListener('click',function(e){
   if(!t){
     if(e.target.id==='drawer')closeDrawer();
     if(e.target.id==='cscrim')$('#cscrim').hidden=true;
+    if(e.target.id==='dscrim')$('#dscrim').hidden=true;
     return;
   }
   var act=t.dataset.act,id=t.dataset.id;
@@ -2542,17 +2569,12 @@ document.addEventListener('click',function(e){
   }
   else if(act==='deldep'&&dep){
     if(S.deps.length<2){toast('Minimal harus ada satu paket');return;}
-    if(delDepArmed!==id){
-      delDepArmed=id;
-      var n=S.pils.filter(function(x){return x.depId===id;}).length;
-      var icoBtn=t.classList.contains('dc-ib');
-      if(icoBtn){t.dataset.h=t.innerHTML;t.classList.add('armed');}
-      t.textContent=icoBtn?'Klik lagi untuk hapus paket'+(n?' & '+n+' jamaah':''):'Klik lagi: hapus'+(n?' paket dan '+n+' jamaah':' paket');
-      setTimeout(function(){if(delDepArmed===id){delDepArmed=null;if(t.isConnected){if(icoBtn){t.classList.remove('armed');t.innerHTML=t.dataset.h;}else t.textContent='Hapus paket';}}},4000);
-      return;
-    }
-    delDepArmed=null;removeDep(id);
+    var n=S.pils.filter(function(x){return x.depId===id;}).length;
+    $('#dmsg').innerHTML='Yakin ingin menghapus paket <b>'+esc(dep.name)+'</b>?'+(n?'<br>'+n+' jamaah di dalamnya ikut terhapus.':'')+'<br>Tindakan ini tidak dapat dibatalkan.';
+    $('#dscrim').dataset.id=id;$('#dscrim').hidden=false;$('#dcancel').focus();
   }
+  else if(act==='dclose'){$('#dscrim').hidden=true;}
+  else if(act==='dconfirm'){var did=$('#dscrim').dataset.id;$('#dscrim').hidden=true;if(did&&S.deps.length>1)removeDep(did);}
   else if(act==='cclose'){$('#cscrim').hidden=true;}
   else if(act==='collapse'){
     if(isNarrow()){setNavOpen(false);}
@@ -2730,7 +2752,8 @@ var dt=e.target.dataset||{};if(dt.gender||dt.family!==undefined){var gp=S.pils.f
 document.addEventListener('submit',function(e){e.preventDefault();});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
-    if(!$('#cscrim').hidden)$('#cscrim').hidden=true;
+    if(!$('#dscrim').hidden)$('#dscrim').hidden=true;
+    else if(!$('#cscrim').hidden)$('#cscrim').hidden=true;
     else if(!$('#drawer').hidden)closeDrawer();
     else if($('#app').classList.contains('navopen'))setNavOpen(false);
   }
