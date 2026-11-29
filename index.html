@@ -982,6 +982,17 @@ th{font-size:.72rem}
 .dc-cta{min-height:40px;font-size:.88rem}
 .dcard-add{width:84px}.dca-ic{width:48px;height:48px}.dca-ic .ic{width:24px;height:24px}.dcard-add b{font-size:.8rem}
 @media (max-width:700px){.dcards>.dcard{flex:1 1 100%;max-width:none;min-height:380px}.dcard-add{min-height:84px}.dca-ic{width:44px;height:44px}}
+/* ===== Perapian: keterangan hapus, baris hotel utuh, tombol + tanpa frame ===== */
+.dc-hot{display:block;-webkit-line-clamp:unset;overflow:visible}
+.dc-ib.armed{position:absolute;top:50px;left:12px;right:12px;width:auto;height:auto;padding:8px 8px;border-radius:14px;z-index:3;background:#d6402f;color:#fff;font:600 .72rem/1.35 inherit;font-family:inherit;text-align:center;white-space:normal;text-wrap:balance;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dc-ib.armed:hover{background:#c23524}
+.dcard-add{background:none!important;border:0!important;border-radius:0;gap:6px;color:var(--fg)}
+.dcard-add:hover{background:none!important}
+.dca-ic{width:auto;height:auto;border-radius:0;background:none;color:var(--ink)}
+.dca-ic .ic{width:44px;height:44px;stroke-width:1.6}
+.dcard-add:hover .dca-ic{transform:scale(1.12)}
+.dcard-add:focus-visible{outline:2px solid var(--ink);border-radius:12px}
+@media (max-width:700px){.dca-ic .ic{width:34px;height:34px}}
 </style>
 
 <div class="app" id="app">
@@ -2534,8 +2545,10 @@ document.addEventListener('click',function(e){
     if(delDepArmed!==id){
       delDepArmed=id;
       var n=S.pils.filter(function(x){return x.depId===id;}).length;
-      t.textContent='Klik lagi: hapus'+(n?' paket dan '+n+' jamaah':' paket');
-      setTimeout(function(){if(delDepArmed===id){delDepArmed=null;if(t.isConnected)t.textContent='Hapus paket';}},4000);
+      var icoBtn=t.classList.contains('dc-ib');
+      if(icoBtn){t.dataset.h=t.innerHTML;t.classList.add('armed');}
+      t.textContent=icoBtn?'Klik lagi untuk hapus paket'+(n?' & '+n+' jamaah':''):'Klik lagi: hapus'+(n?' paket dan '+n+' jamaah':' paket');
+      setTimeout(function(){if(delDepArmed===id){delDepArmed=null;if(t.isConnected){if(icoBtn){t.classList.remove('armed');t.innerHTML=t.dataset.h;}else t.textContent='Hapus paket';}}},4000);
       return;
     }
     delDepArmed=null;removeDep(id);
