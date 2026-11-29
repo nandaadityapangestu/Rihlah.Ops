@@ -904,6 +904,11 @@ th{font-size:.72rem}
   .dh-txt{padding-top:50px}}
 /* ===== Kolom pencarian & filter di dashboard: teks tampil utuh ===== */
 .search input{text-overflow:clip}
+@media (min-width:601px){
+  .search{min-width:320px}
+  .pillsel{padding-right:54px}
+  .pillsel select{min-width:max-content;text-overflow:clip!important}
+}
 @media (max-width:600px){
   .tools .pillsel{flex:1 1 100%;min-width:100%}
   .tools .btn.big{flex:1 1 100%}
