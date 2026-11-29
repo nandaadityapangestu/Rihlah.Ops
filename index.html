@@ -1016,6 +1016,12 @@ th{font-size:.72rem}
 .stat.has-ic .st-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .st-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--lime-fg)}
 .st-ic .ic{width:22px;height:22px}
+/* ===== Ikon inventori ===== */
+.inv-t{display:flex;align-items:center;gap:10px;min-width:0}
+.inv-t strong{min-width:0}
+.st-ic.sm{width:36px;height:36px}.st-ic.sm .ic{width:19px;height:19px}
+.kchip{display:inline-flex;align-items:center;gap:6px}
+.kchip .kc-ic{width:15px;height:15px;flex:none}
 </style>
 
 <div class="app" id="app">
@@ -1162,6 +1168,16 @@ IC.camera='<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3
 IC.x='<path d="M6 6l12 12M18 6L6 18"/>';
 IC.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
 IC.person='<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>';
+IC.koper='<rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M9 11v5M15 11v5"/>';
+IC.syal='<path d="M5 8c0-2.8 3.1-4 7-4s7 1.2 7 4-3.1 4-7 4-7-1.2-7-4z"/><path d="M9.5 11.8L8.5 20h3.6l.4-8M13.5 12l1.2 8H18l-1.2-8.6"/>';
+IC.idcard='<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.6 16.2c.5-1.5 1.7-2.3 2.9-2.3s2.4.8 2.9 2.3M14 10h4M14 13.5h4"/>';
+IC.buku='<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 18H19v3H7.5M9.5 7.5h6"/>';
+IC.seragam='<path d="M8.5 3L4 5.5l1.8 4L8 8.8V20h8V8.8l2.2.7 1.8-4L15.5 3c-.6 1.3-1.9 2-3.5 2s-2.9-.7-3.5-2z"/>';
+IC.tas='<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>';
+function invIc(it,cls){
+  var k=(String(it.id||'')+' '+String(it.name||'')).toLowerCase(),key=/koper/.test(k)?'koper':/syal|scarf/.test(k)?'syal':/id.?card|kartu|lanyard/.test(k)?'idcard':/buku|panduan/.test(k)?'buku':/seragam|baju|uniform/.test(k)?'seragam':/\btas\b|tas[-_ ]|bag/.test(k)?'tas':'box';
+  return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[key]+'</svg>';
+}
 IC.alert='<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.1"/>';
 var NAVICON={dashboard:'grid',keberangkatan:'cal',pembayaran:'wallet',kamar:'bed',manifest:'list',inventori:'box',keagenan:'users',tindakan:'check',kepatuhan:'shield',kurs:'coin'};
 var CHEV='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -1973,7 +1989,7 @@ function vInventori(){
     S.deps.slice().sort(byDate).map(function(d){return '<button class="btn" data-act="invdep" data-id="'+d.id+'" aria-pressed="'+(S.ui.invDep===d.id)+'">'+esc(d.name)+'</button>';}).join('')+'</div>';
   var cards='<div class="icards">'+S.inv.items.map(function(it){
     var st=invStats(it,sc),s2=invStatus(it,st),pc=st.total?Math.round(st.got/st.total*100):0;
-    return '<article class="icard"><div class="top"><strong>'+esc(it.name)+'</strong><span class="pill '+s2[0]+' num">'+s2[1]+'</span></div>'+
+    return '<article class="icard"><div class="top"><span class="inv-t"><i class="st-ic sm">'+invIc(it)+'</i><strong>'+esc(it.name)+'</strong></span><span class="pill '+s2[0]+' num">'+s2[1]+'</span></div>'+
       '<b class="big num">'+it.stock+'</b><small>stok di gudang · batas minimum '+(st.per?SIZE_MIN+' per ukuran':it.min)+'</small>'+
       (st.per?'<div class="szgrid" role="group" aria-label="Stok seragam per ukuran">'+SIZES.map(function(z){var c=st.per[z],crit=c.need>c.stock,warn=!crit&&c.stock<SIZE_MIN,add=Math.max(0,c.need+SIZE_MIN-c.stock);return '<div class="szc'+(crit?' low':warn?' warn':'')+'"><span class="szl">'+z+'</span><b class="num">'+c.stock+'</b><small>min '+SIZE_MIN+(c.need?' · '+c.need+' jamaah':'')+'</small><small class="szn">'+(add>0?'Tambah '+add:'Aman')+'</small></div>';}).join('')+'</div>'+(st.nosize?'<small class="muted">'+st.nosize+' jamaah belum memilih ukuran</small>':''):'')+
       '<div class="bar" role="img" aria-label="Dibagikan '+st.got+' dari '+st.total+' jamaah"><i style="width:'+pc+'%"></i></div>'+
@@ -1999,7 +2015,7 @@ function vInventori(){
       return '<div class="kitrow"><span class="who"><span class="av" aria-hidden="true">'+esc(initials(q.name))+'</span><span style="min-width:0"><strong>'+esc(q.name)+'</strong><small>'+esc(depOf(q).name)+(q.uniformSize?' · Seragam '+esc(q.uniformSize):'')+'</small></span></span>'+
         '<span class="kchips" role="group" aria-label="Perlengkapan '+esc(q.name)+'">'+S.inv.items.map(function(it){
           var on=!!(q.kit&&q.kit[it.id]);
-          return '<button class="kchip" data-act="kit" data-id="'+q.id+'" data-k="'+it.id+'" aria-pressed="'+on+'"'+(!on&&(it.stock<=0||(it.id==='seragam'&&it.sizes&&q.uniformSize&&!(it.sizes[q.uniformSize]>0)))?' disabled title="Stok habis"':'')+'>'+esc(it.name)+(it.id==='seragam'&&q.uniformSize?' '+esc(q.uniformSize):'')+'</button>';
+          return '<button class="kchip" data-act="kit" data-id="'+q.id+'" data-k="'+it.id+'" aria-pressed="'+on+'"'+(!on&&(it.stock<=0||(it.id==='seragam'&&it.sizes&&q.uniformSize&&!(it.sizes[q.uniformSize]>0)))?' disabled title="Stok habis"':'')+'>'+invIc(it,'kc-ic')+esc(it.name)+(it.id==='seragam'&&q.uniformSize?' '+esc(q.uniformSize):'')+'</button>';
         }).join('')+'</span>'+
         '<span class="kact"><span class="muted num" style="font-size:.84rem">'+got+'/'+S.inv.items.length+'</span><button class="btn" data-act="kitall" data-id="'+q.id+'"'+(got===S.inv.items.length?' disabled':'')+'>Bagikan semua</button></span></div>';
     }).join('')+'</div>':'<div class="empty">Belum ada jamaah di keberangkatan ini.</div>')+'</section>';
