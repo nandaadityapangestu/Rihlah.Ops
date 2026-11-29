@@ -2072,9 +2072,7 @@ function vKeagenan(){
   rows.forEach(function(r){totalComm+=r.s.total;viaAgen+=r.s.sold;if(r.s.status==='tercapai')hit++;});
   var inPeriod=S.pils.filter(function(q){return q.regDate>=ag.period.start&&q.regDate<=ag.period.end;}).length;
   var h='<div class="crow"><span class="muted">'+ag.agents.length+' agen · '+ag.schemes.length+' skema komisi</span><div class="btn-row"><button class="btn" data-act="newscheme">Skema baru</button><button class="btn primary" data-act="newagent">Tambah agen</button></div></div>';
-  h+='<div class="stats"><div class="stat"><span class="eyebrow">Jamaah lewat agen</span><b class="num">'+viaAgen+' dari '+inPeriod+'</b></div>'+
-     '<div class="stat"><span class="eyebrow">Total komisi periode</span><b class="num">'+idrS(totalComm)+'</b></div>'+
-     '<div class="stat"><span class="eyebrow">Target tercapai</span><b class="num">'+hit+' dari '+ag.agents.length+' agen</b></div></div>';
+  h+='<div class="stats">'+payStat('users','Jamaah lewat agen',viaAgen+' dari '+inPeriod)+payStat('coin','Total komisi periode',idrS(totalComm))+payStat('check','Target tercapai',hit+' dari '+ag.agents.length+' agen')+'</div>';
   h+='<section class="panel"><div class="pbar"><div><strong>Periode target</strong><div class="muted" style="font-size:.86rem">'+fmtD(ag.period.start)+' sampai '+fmtD(ag.period.end)+' · hari ke '+pi.el+' dari '+pi.total+(pi.over?' · periode berakhir':' · sisa '+pi.left+' hari')+'</div></div><button class="btn" data-act="editperiod">Atur periode</button></div>'+
      '<div class="bar" style="margin-top:12px" role="img" aria-label="Waktu berjalan '+Math.round(pi.frac*100)+' persen"><i style="width:'+Math.round(pi.frac*100)+'%"></i></div></section>';
   h+='<section class="tpanel" aria-label="Daftar agen"><div class="sec-h" style="padding:6px 8px 0"><h2>Daftar agen dan evaluasi target</h2><span class="muted" style="font-size:.84rem">Garis tegak pada bar menunjukkan posisi yang seharusnya dicapai hari ini</span></div>';
