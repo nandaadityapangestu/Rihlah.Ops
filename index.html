@@ -962,6 +962,26 @@ th{font-size:.72rem}
 .dcard-add:hover .dca-ic{transform:scale(1.08)}
 .dcard-add b{font-size:.95rem}.dcard-add small{display:none}
 @media (max-width:700px){.dcards>.dcard{flex:1 1 100%;max-width:none;min-height:460px}.dcard-add{flex:1 1 100%;width:auto;min-height:110px;flex-direction:row;gap:14px}.dca-ic{width:52px;height:52px}.dcard-add small{display:none}}
+/* ===== Kartu keberangkatan: ukuran lebih ringkas + lapisan hitam translusen ===== */
+.dcards{gap:16px}
+.dcards>.dcard{flex:1 1 250px;max-width:300px}
+.dcard,.dcard-add{border-radius:22px;min-height:380px}
+.dc-veil{background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.7) 40%,rgba(0,0,0,.42) 70%,rgba(0,0,0,.34) 100%)}
+.dc-top{top:12px;left:12px;right:12px}
+.dc-h{padding:4px 10px;font-size:.74rem}
+.dc-ib{width:30px;height:30px}.dc-ib .ic{width:15px;height:15px}
+.dc-body{padding:0 16px 16px;gap:8px}
+.dc-body h3{font-size:1.12rem}
+.dc-sub{font-size:.82rem;gap:6px}.dc-sub .ic{width:15px;height:15px}
+.dc-hot{font-size:.7rem}
+.dcard .stack{height:4px;background:rgba(255,255,255,.22)}
+.dc-chips{gap:5px}.dc-chip{padding:3px 9px;font-size:.68rem}
+.dc-stats{padding-top:8px;font-size:.76rem}.dc-st .ic{width:13px;height:13px}
+.dc-foot{gap:8px;margin-top:2px}
+.dc-price{padding:0 14px;min-height:40px;font-size:.92rem}
+.dc-cta{min-height:40px;font-size:.88rem}
+.dcard-add{width:84px}.dca-ic{width:48px;height:48px}.dca-ic .ic{width:24px;height:24px}.dcard-add b{font-size:.8rem}
+@media (max-width:700px){.dcards>.dcard{flex:1 1 100%;max-width:none;min-height:380px}.dcard-add{min-height:84px}.dca-ic{width:44px;height:44px}}
 </style>
 
 <div class="app" id="app">
@@ -1445,7 +1465,7 @@ function vKeberangkatan(){
   var list=S.deps.slice().sort(byDate);
   return '<div class="crow"><span class="muted">'+S.deps.length+' paket keberangkatan</span></div><div class="deps dcards">'+list.map(function(d){
     var s=depStats(d),dl=daysLeft(d),img=d.banner?'<img src="'+esc(d.banner)+'" alt="Foto paket '+esc(d.name)+'" loading="lazy">':bannerSVG(d);
-    function stt(ic,l){return '<div class="dc-st" title="'+esc(l)+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg><b class="num">'+esc(l)+'</b></div>';}
+    function stt(ic,l){return '<div class="dc-st" title="'+esc(l)+(ic==='users'?' kursi terisi':'')+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg><b class="num">'+esc(l)+'</b></div>';}
     var hot=[['Makkah',d.hotelMk],['Madinah',d.hotelMd],['Muthawif',d.muthawif]].filter(function(x){return x[1]&&x[1]!=='-';}).map(function(x){return x[0]+': '+esc(x[1]);}).join(' · ');
     return '<article class="dcard"><div class="dc-bg">'+img+'</div><div class="dc-veil"></div>'+
       '<div class="dc-top"><span class="dc-h num'+(dl<=14?' warn':'')+'">H-'+dl+'</span><div class="dc-act">'+
@@ -1462,7 +1482,7 @@ function vKeberangkatan(){
         '<div class="dc-chips"><button class="dc-chip" data-act="flag" data-id="'+d.id+'" data-k="siskopatuh" aria-pressed="'+!!d.siskopatuh+'">Siskopatuh</button>'+
           '<button class="dc-chip" data-act="flag" data-id="'+d.id+'" data-k="manifestFinal" aria-pressed="'+!!d.manifestFinal+'">Manifest final</button>'+
           '<button class="dc-chip" data-act="depmanifest" data-id="'+d.id+'">Buka manifest</button></div>'+
-        '<div class="dc-stats">'+stt('cal',dS.format(parse(d.depart)),'')+stt('clock',d.days+' hari','')+stt('users',s.n+'/'+d.quota+' kursi','')+'</div>'+
+        '<div class="dc-stats">'+stt('cal',dS.format(parse(d.depart)),'')+stt('clock',d.days+' hari','')+stt('users',s.n+'/'+d.quota,'')+'</div>'+
         '<div class="dc-foot"><span class="dc-price num" title="'+idr(d.price)+' per jamaah">'+idrS(d.price)+'</span><button class="dc-cta" data-act="depjamaah" data-id="'+d.id+'">Lihat jamaah</button></div>'+
       '</div></article>';
   }).join('')+
