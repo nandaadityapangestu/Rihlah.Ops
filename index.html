@@ -1161,6 +1161,7 @@ IC.trash='<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>';
 IC.camera='<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
 IC.x='<path d="M6 6l12 12M18 6L6 18"/>';
 IC.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+IC.person='<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>';
 IC.alert='<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.1"/>';
 var NAVICON={dashboard:'grid',keberangkatan:'cal',pembayaran:'wallet',kamar:'bed',manifest:'list',inventori:'box',keagenan:'users',tindakan:'check',kepatuhan:'shield',kurs:'coin'};
 var CHEV='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -1536,7 +1537,7 @@ function depChips(key){
     return '<button class="btn" data-act="pick" data-key="'+key+'" data-id="'+d.id+'" aria-pressed="'+(sel===d.id)+'">'+esc(d.name)+'</button>';
   }).join('')+'</div>';
 }
-function payStat(ic,l,v){return '<div class="stat has-ic"><i class="st-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg></i><div class="st-tx"><span class="eyebrow">'+l+'</span><b class="num">'+v+'</b></div></div>';}
+function payStat(ic,l,v,vst,extra){return '<div class="stat has-ic"><i class="st-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg></i><div class="st-tx"><span class="eyebrow">'+l+'</span><b class="num"'+(vst?' style="'+vst+'"':'')+'>'+v+'</b>'+(extra||'')+'</div></div>';}
 function vPembayaran(){
   var dep=S.deps.filter(function(d){return d.id===S.ui.payDep;})[0]||S.deps[0];
   S.ui.payDep=dep.id;
@@ -2319,10 +2320,10 @@ function vKamar(){
   }).join('');
   var inl='style="padding:7px 10px;border:1px solid var(--glass-edge,var(--line));border-radius:10px;background:var(--glass-soft,var(--surface));color:var(--fg)"';
   return depChips('roomDep')+
-    '<div class="stats"><div class="stat"><span class="eyebrow">Jamaah di paket</span><b class="num">'+list.length+'</b></div>'+
-    '<div class="stat"><span class="eyebrow">Laki-laki / perempuan</span><b class="num">'+nL+' / '+nP+'</b>'+(nU?'<small class="muted" style="color:var(--hot-text)">'+nU+' belum diisi</small>':'')+'</div>'+
-    '<div class="stat"><span class="eyebrow">Kamar dibutuhkan</span><b class="num">'+rooms+'</b></div>'+
-    '<div class="stat"><span class="eyebrow">Belum pilih kamar</span><b class="num"'+(none?' style="color:var(--hot-text)"':'')+'>'+none+'</b></div></div>'+
+    '<div class="stats">'+payStat('users','Jamaah di paket',list.length)+
+    payStat('person','Laki-laki / perempuan',nL+' / '+nP,'',nU?'<small class="muted" style="color:var(--hot-text)">'+nU+' belum diisi</small>':'')+
+    payStat('bed','Kamar dibutuhkan',rooms)+
+    payStat('alert','Belum pilih kamar',none,none?'color:var(--hot-text)':'')+'</div>'+
     '<div class="icards rmcards">'+cards+'</div>'+
     '<section class="panel"><div class="sec-h"><h2>Data kamar per jamaah</h2><span class="muted" style="font-size:.84rem">Satu keluarga ditempatkan sekamar. Jamaah di luar keluarga dipisah menurut jenis kelamin.</span></div>'+
     (list.length?'<datalist id="fam-list">'+famOptsHTML()+'</datalist><div class="tw"><table class="rmt"><thead><tr><th>Jamaah</th><th>Jenis kelamin</th><th>Keluarga</th><th>Jenis kamar</th></tr></thead><tbody>'+list.map(function(p){
