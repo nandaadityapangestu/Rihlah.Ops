@@ -1027,6 +1027,12 @@ th{font-size:.72rem}
 .dcards>.dcard{flex:none;max-width:none;width:auto;min-width:0;min-height:400px}
 .dcards>.dcard-add{flex:none;width:auto;min-width:0;min-height:96px;align-self:center;padding:0}
 @media (max-width:700px){.dcards{grid-template-columns:minmax(0,1fr);gap:16px}.dcards>.dcard{min-height:400px}.dcards>.dcard-add{min-height:84px;align-self:stretch}}
+/* ===== Tombol Paket baru: kotak stroke dashed ===== */
+.dcards>.dcard-add{align-self:stretch;min-height:400px;border:2px dashed var(--muted)!important;border-radius:22px;background:transparent!important;gap:10px;transition:border-color .3s ease-out,background-color .3s ease-out,color .3s ease-out}
+.dcards>.dcard-add:hover{border-color:var(--ink)!important;background:var(--glass-soft)!important}
+.dcard-add:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:22px}
+.dcard-add b{font-size:.92rem}
+@media (max-width:700px){.dcards>.dcard-add{min-height:96px;flex-direction:row;gap:14px;border-radius:20px}}
 </style>
 
 <div class="app" id="app">
